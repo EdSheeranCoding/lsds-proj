@@ -1,0 +1,3 @@
+{
+    "workers": ["http://worker1:80", "http://worker2:80", "http://worker3:80", "http://worker4:80", "http://worker5:80"]
+}

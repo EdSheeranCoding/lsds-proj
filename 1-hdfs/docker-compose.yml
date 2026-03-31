@@ -1,0 +1,29 @@
+services:
+# Means that if I want to reach the port 80 of the testserver container 
+# I should use 8000 when doing any request. In other words, the port 8000 (of my computer) 
+# is mapped with the port 80 (of the container)
+  namenode:
+    build: ./namenode
+    ports:
+      - "8000:80"
+
+  datanode1:
+    build: ./datanode
+    ports:
+      - "8001:80"
+    environment:
+      - DATANODE_ID=1
+
+  datanode2:
+    build: ./datanode
+    ports:
+      - "8002:80"
+    environment:
+      - DATANODE_ID=2
+
+  datanode3:
+    build: ./datanode
+    ports:
+      - "8003:80"
+    environment:
+      - DATANODE_ID=3

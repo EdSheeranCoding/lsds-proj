@@ -1,0 +1,69 @@
+#define varios contenedores docker (5brokers) y cómo deben ejecutarse juntos
+
+services:
+  broker1:
+    build: .
+    environment:
+      - BROKER_ID=1
+      - LEADER_BROKER_ID=1
+    ports:
+      - "8001:8000"
+    volumes:
+      - broker1_metadata:/app/metadata
+      - broker1_data:/app/data
+
+  broker2:
+    build: .
+    environment:
+      - BROKER_ID=2
+      - LEADER_BROKER_ID=1
+    ports:
+      - "8002:8000"
+    volumes:
+      - broker2_metadata:/app/metadata
+      - broker2_data:/app/data
+
+  broker3:
+    build: .
+    environment:
+      - BROKER_ID=3
+      - LEADER_BROKER_ID=1
+    ports:
+      - "8003:8000"
+    volumes:
+      - broker3_metadata:/app/metadata
+      - broker3_data:/app/data
+
+  broker4:
+    build: .
+    environment:
+      - BROKER_ID=4
+      - LEADER_BROKER_ID=1
+    ports:
+      - "8004:8000"
+    volumes:
+      - broker4_metadata:/app/metadata
+      - broker4_data:/app/data
+
+  broker5:
+    build: .
+    environment:
+      - BROKER_ID=5
+      - LEADER_BROKER_ID=1
+    ports:
+      - "8005:8000"
+    volumes:
+      - broker5_metadata:/app/metadata
+      - broker5_data:/app/data
+
+volumes:
+  broker1_metadata:
+  broker1_data:
+  broker2_metadata:
+  broker2_data:
+  broker3_metadata:
+  broker3_data:
+  broker4_metadata:
+  broker4_data:
+  broker5_metadata:
+  broker5_data:
